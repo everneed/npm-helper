@@ -111,6 +111,13 @@ module.exports.required = required = ({payload, requiredParam})=>{
         return payload
     }
 }
+module.exports.auth = auth = ({payload})=>{
+    if(!payload?.auth?.userId || !payload?.auth?.userName) return false
+    if(!/^(USR)[0-9]{9}$/.test(payload.auth.userId)) return false
+    if(!/^[^_\s\dA-Z\.]([a-z]+|[0-9]+|[_]+|[\.]+)*([a-z|0-9])$/.test(payload.auth.userName)) return false
+
+    return true
+}
 
 module.exports.pipe = pipe = (value)=>{
     return{
