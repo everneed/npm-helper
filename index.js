@@ -193,8 +193,6 @@ module.exports.gacchaExecutioneer = gacchaExecutioneer = (objOption) => {
     }
 }
 
-
-
 module.exports.toRupiah = toRupiah = (number)=>{
     return number.toString().split('.')[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 }
