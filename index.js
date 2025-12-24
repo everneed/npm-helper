@@ -136,8 +136,8 @@ module.exports.randomStr = randomStr = ({ length = 5, powerFactor = {number: 1, 
     /* Usage */
     // randomString({
     //     length: <result string length :Number>,
-    //     option:{
-    //         <"number"|"lowerAlphabet"|"upperAlphabet" :String>: [power factor :Number]
+    //     powerFactor:{
+    //         <"number"|"lowerAlphabet"|"upperAlphabet"|"hexString" :String>: [power factor :Number]
     //         ,...
     //     }
     // })
@@ -147,7 +147,8 @@ module.exports.randomStr = randomStr = ({ length = 5, powerFactor = {number: 1, 
     const character = {
         number: "0123456789",
         lowerAlphabet: "abcdefghijklmnopqrstuvwxyz",
-        upperAlphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        upperAlphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        hexString: "abcdef"
     }
 
     /* Process power factor */
