@@ -1,3 +1,5 @@
+const crypto = require("crypto")
+
 module.exports.nullCleanser = nullCleanser = (variable)=>{
     if(Array.isArray(variable)){
         if(variable.length <= 0) return variable = undefined
@@ -586,4 +588,17 @@ module.exports.aggregator = aggregator = ({rawObj, primaryCol, concatCol, concat
     })
 
     return product
+}
+
+module.exports.extractUserInfo = extractUserInfo = ({token})=>{
+    return pipe(token)
+    .then(token=> token.split(".")[0])
+    .then(aes=>{
+        const decipher = crypto.createDecipheriv("aes-128-cbc", Buffer.from(process.env.TOKEN_KEY), Buffer.from(process.env.TOKEN_IV))
+        let decrypted = decipher.update(aes, "base64", "utf-8")
+        return decrypted += decipher.final("utf-8")
+    })
+    .then(json=> JSON.parse(json))
+    .then(circular=> circular.user)
+    .result // { userId, userName, displayName }
 }
