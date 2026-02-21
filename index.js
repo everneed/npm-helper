@@ -1,5 +1,6 @@
 const crypto = require("crypto")
 
+/* Validation */
 module.exports.nullCleanser = nullCleanser = (variable)=>{
     if(Array.isArray(variable)){
         if(variable.length <= 0) return variable = undefined
@@ -120,6 +121,18 @@ module.exports.auth = auth = ({payload})=>{
 
     return true
 }
+module.exports.extractUserInfo = extractUserInfo = ({token})=>{
+    return pipe(token)
+    .then(token=> token.split(".")[0])
+    .then(aes=>{
+        const decipher = crypto.createDecipheriv("aes-128-cbc", Buffer.from(process.env.TOKEN_KEY), Buffer.from(process.env.TOKEN_IV))
+        let decrypted = decipher.update(aes, "base64", "utf-8")
+        return decrypted += decipher.final("utf-8")
+    })
+    .then(json=> JSON.parse(json))
+    .then(circular=> circular.user)
+    .result // { userId, userName, displayName }
+}
 
 module.exports.pipe = pipe = (value)=>{
     return{
@@ -131,6 +144,7 @@ module.exports.pipe = pipe = (value)=>{
 }
 module.exports.sleep = sleep = ms => new Promise(r => setTimeout(r, ms))
 
+/* Randomizer */
 module.exports.randomInt = randomInt = ({min, max})=>{
     return ~~(Math.random() * (max - min) + min)
 }
@@ -196,6 +210,7 @@ module.exports.gacchaExecutioneer = gacchaExecutioneer = (objOption) => {
     }
 }
 
+/* Modifying Sentence */
 module.exports.toRupiah = toRupiah = (number)=>{
     return number.toString().split('.')[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 }
@@ -347,6 +362,7 @@ module.exports.switchPourStr = (...words)=>{
     return result
 }
 
+/* Date */
 module.exports.formatDate = formatDate = (date) => {
     // formateDate({date: <dateObj :Date>})
     const
@@ -363,6 +379,7 @@ module.exports.increaseDate = increaseDate = (inc) => {
     return now.setDate(now.getDate()+inc)
 }
 
+/* Big Data */
 module.exports.rankedSearch = rankedSearch = ({data, exposedProp, searchQuery}) => {
     /** 
      *  rankedSearchVicnity({
@@ -588,17 +605,4 @@ module.exports.aggregator = aggregator = ({rawObj, primaryCol, concatCol, concat
     })
 
     return product
-}
-
-module.exports.extractUserInfo = extractUserInfo = ({token})=>{
-    return pipe(token)
-    .then(token=> token.split(".")[0])
-    .then(aes=>{
-        const decipher = crypto.createDecipheriv("aes-128-cbc", Buffer.from(process.env.TOKEN_KEY), Buffer.from(process.env.TOKEN_IV))
-        let decrypted = decipher.update(aes, "base64", "utf-8")
-        return decrypted += decipher.final("utf-8")
-    })
-    .then(json=> JSON.parse(json))
-    .then(circular=> circular.user)
-    .result // { userId, userName, displayName }
 }
