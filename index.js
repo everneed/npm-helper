@@ -607,7 +607,7 @@ module.exports.aggregator = aggregator = ({rawObj, primaryCol, concatCol, concat
     return product
 }
 module.exports.arrayToObject = arrayToObject = ({key, array, keepKey=false})=>{
-    return array.reduce((accumulator, oldObj)=>{
+    return JSON.parse(JSON.stringify(array)).reduce((accumulator, oldObj)=>{ // [...array] and Array.from(array) always points and mutate root object
         const newObj = Object.assign(accumulator, { [oldObj[key]]: oldObj })
         !keepKey && delete newObj[oldObj[key]][key]
         return newObj
